@@ -50,3 +50,8 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 .totals div { display: flex; justify-content: space-between; padding: 3px 0; }
 .totals .grand { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 8px; font-weight: 700; font-size: 17px; }
 @media (max-width: 560px) { .line { grid-template-columns: 40px 1fr auto; } .qty, .line .btn { grid-column: 2 / -1; } }
+.orderrow { grid-template-columns: 1fr 2fr auto; }
+.mail { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.mailtext { white-space: pre-wrap; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-wrap: anywhere; }
+.top nav { display: flex; gap: 16px; }
+.foot { max-width: 980px; margin: 0 auto; padding: 16px; font-size: 13px; }

@@ -48,4 +48,6 @@ export interface Order {
   delivery: DeliveryQuote;
   total: number;
   payment: "cod";
+  /** Set only when the shopper was signed in at checkout. Guest orders are not linked to any account. */
+  accountEmail?: string;
 }

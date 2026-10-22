@@ -2,6 +2,8 @@ import type { CartLine, CustomerForm, Order } from "./types";
 import { findProduct, readStock, writeStock } from "./inventory";
 import { subtotal } from "./cart";
 import { quoteDelivery, zoneFor } from "./delivery";
+import { currentUser } from "./auth";
+import { orderConfirmationMail, sendMail } from "./email";
 
 const ORDERS_KEY = "nk.orders.v1";
 
@@ -31,6 +33,8 @@ export type PlaceResult =
 function readOrders(): Order[] {
   try { return JSON.parse(localStorage.getItem(ORDERS_KEY) ?? "[]") as Order[]; } catch { return []; }
 }
+
+export const ordersFor = (email: string) => readOrders().filter((o) => o.accountEmail === email).reverse();
 
 export const getOrder = (id: string) => readOrders().find((o) => o.id === id);
 
@@ -66,9 +70,12 @@ function placeNow(lines: CartLine[], form: CustomerForm, now: Date): PlaceResult
     delivery,
     total: sub + delivery.fee,
     payment: "cod",
+    accountEmail: currentUser() ?? undefined,
   };
   writeStock(stock);
   try { localStorage.setItem(ORDERS_KEY, JSON.stringify([...readOrders(), order])); } catch { /* order is still returned to the page */ }
+  const mail = orderConfirmationMail(order);
+  if (mail) sendMail(mail, now);
   return { ok: true, order };
 }
 

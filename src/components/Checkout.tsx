@@ -7,6 +7,7 @@ import type { CartLine, CustomerForm } from "../lib/types";
 import { DeliveryEstimate } from "./DeliveryEstimate";
 
 interface Props {
+  email?: string;
   lines: CartLine[];
   district: string;
   onDistrict: (d: string) => void;
@@ -14,8 +15,8 @@ interface Props {
   refresh: () => void;
 }
 
-export function Checkout({ lines, district, onDistrict, onPlaced, refresh }: Props) {
-  const [form, setForm] = useState<CustomerForm>({ ...emptyForm });
+export function Checkout({ email = "", lines, district, onDistrict, onPlaced, refresh }: Props) {
+  const [form, setForm] = useState<CustomerForm>({ ...emptyForm, email });
   const [errors, setErrors] = useState<FormErrors>({});
   const [busy, setBusy] = useState(false);
   const [banner, setBanner] = useState("");
@@ -56,7 +57,7 @@ export function Checkout({ lines, district, onDistrict, onPlaced, refresh }: Pro
         <label className="field"><span>Full name</span><input autoComplete="name" value={form.name} onChange={set("name")} {...aria("name")} />{err("name")}</label>
         <label className="field"><span>Mobile number</span><input inputMode="tel" autoComplete="tel" placeholder="01712 345678" value={form.phone} onChange={set("phone")} {...aria("phone")} />
           <small className="hint">The courier calls this number before delivery.</small>{err("phone")}</label>
-        <label className="field"><span>Email (optional)</span><input type="email" autoComplete="email" value={form.email} onChange={set("email")} {...aria("email")} />{err("email")}</label>
+        <label className="field"><span>Email (optional)</span><input type="email" autoComplete="email" value={form.email} onChange={set("email")} {...aria("email")} /><small className="hint">Add it to get your order confirmation by email.</small>{err("email")}</label>
         <DeliveryEstimate district={district} onDistrict={onDistrict} subtotal={sub} selectId="co-area" />
         {errors.district && <span className="error">{errors.district}</span>}
         <label className="field"><span>Full address</span><textarea rows={3} autoComplete="street-address" placeholder="House, road, area" value={form.address} onChange={set("address")} {...aria("address")} />{err("address")}</label>
